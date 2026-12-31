@@ -38,33 +38,34 @@ Incident Report
 ## Lab Architecture
 
 ```text
-Windows 11 VM
+Windows Sandbox (WDAGUtilityAccount)
+├── Atomic Red Team test execution
 ├── Sysmon
-├── Windows Event Logs
-└── PowerShell Telemetry
+└── Windows / PowerShell telemetry
         │
         ▼
 Splunk Universal Forwarder
-        │ TCP 9997
-        ▼
-Ubuntu VM
-└── Splunk Enterprise
         │
         ▼
-SOC Investigation
+Splunk Enterprise
+        │
+        ▼
+SOC investigation and case documentation
 ```
+
+The Windows Sandbox is used for controlled activity generation in CASE-001. The analyst endpoint's existing telemetry is used separately for baseline comparison; events from different hosts are not treated as one process chain.
 
 Supporting network telemetry such as Zeek or Wireshark is introduced only when it materially improves a case.
 
 ## Planned Case Portfolio
 
-| Case | Investigation Focus | Primary Learning |
-|---|---|---|
-| CASE-001 | Suspicious PowerShell Execution | Endpoint triage, process lineage, command-line analysis |
-| CASE-002 | Suspicious-Looking but Legitimate Activity | False-positive reasoning and contextual analysis |
-| CASE-003 | Process + Network Correlation | Correlating endpoint and network evidence |
-| CASE-004 | IOC Investigation & Pivoting | Indicator scoping, enrichment, and contextual validation |
-| CASE-005 | Insufficient / Missing Evidence | Inconclusive disposition, limitations, and escalation |
+| Case | Investigation Focus | Primary Learning | Status |
+|---|---|---|---|
+| CASE-001 | Suspicious PowerShell Execution | Endpoint triage, process lineage, command-line analysis | Initial simulation and investigation documented |
+| CASE-002 | Suspicious-Looking but Legitimate Activity | False-positive reasoning and contextual analysis | Planned |
+| CASE-003 | Process + Network Correlation | Correlating endpoint and network evidence | Planned |
+| CASE-004 | IOC Investigation & Pivoting | Indicator scoping, enrichment, and contextual validation | Planned |
+| CASE-005 | Insufficient / Missing Evidence | Inconclusive disposition, limitations, and escalation | Planned |
 
 The final verdict for each case must be supported by collected telemetry rather than a predetermined attack narrative.
 
@@ -117,8 +118,6 @@ Finished SPL or commands are not the learning objective. Understanding the inves
 
 ## Repository Structure
 
-The repository will evolve toward:
-
 ```text
 soc-investigation-lab/
 ├── README.md
@@ -126,6 +125,7 @@ soc-investigation-lab/
 ├── lab/
 ├── detections/
 ├── cases/
+│   └── CASE-001/
 ├── mitre/
 ├── screenshots/
 ├── templates/
